@@ -94,7 +94,7 @@ header p{color:var(--mute);max-width:70ch;margin:12px 0 0}
 .week .dh{font:600 13px Inter,sans-serif;text-align:center;color:var(--mute)}
 .week .dh.on{color:var(--ink)}
 .axis,.col{position:relative;height:240px}
-.col{background:var(--soft);border-radius:6px}
+.col{background:repeating-linear-gradient(to bottom,light-dark(#cfd2dc,#3a3d52) 0 1px,transparent 1px calc(100%/7)),var(--soft);border-radius:6px}
 .axis span{position:absolute;right:4px;font-size:11px;color:var(--mute);transform:translateY(-50%)}
 .blk{position:absolute;left:2px;right:2px;border-radius:5px;color:#fff;font:600 11.5px/1.2 Inter,sans-serif;padding:4px 4px;overflow:hidden;white-space:nowrap}
 .blk small{white-space:normal}
@@ -246,7 +246,7 @@ function say(t,warn){status.textContent=t;status.className='status'+(warn?' warn
 function weekHTML(x,h){
   const a=x.a;
   const cols=D.map(d=>`<div class="col" style="height:${h}px">${(a.by[d]||[]).map(c=>`<div class="blk" style="top:${pct(c.s)}%;height:${pct(c.e)-pct(c.s)}%;background:${col[c.k]}">${C[c.k]}<small>${c.sec} · ${fmt(c.s)}–${fmt(c.e)}</small></div>`).join('')}</div>`).join('');
-  const axis=[9,12,15,18,21].map(t=>`<span style="top:${pct(t)}%">${t}:00</span>`).join('');
+  const axis=[8,10,12,14,16,18,20,22].map(t=>`<span style="top:${pct(t)}%">${t}:00</span>`).join('');
   return `<div class="week"><div></div>${D.map(d=>`<div class="dh${a.by[d]?' on':''}">${d}</div>`).join('')}<div class="axis" style="height:${h}px">${axis}</div>${cols}</div>`;
 }
 function facts(a){

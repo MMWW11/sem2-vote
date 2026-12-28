@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sem 2 schedule options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mute:light-dark(#5d6170,#a3a6b8);--line:light-dark(#e3e4ea,#262838);--soft:light-dark(#f4f5f8,#161827);--blue:#1d2bd8;--blueink:light-dark(#1d2bd8,#9aa3ff);--warn:light-dark(#b4231a,#ff8a7d);--ok:light-dark(#11734a,#6fdcaa);--c1:light-dark(#1d2bd8,#5662ff);--c2:light-dark(#0f8a8a,#2fb8b8);--c3:light-dark(#b8571a,#e48a4f);--c4:light-dark(#7a3fb3,#a875e0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+main{max-width:1480px;margin:0 auto;padding:0 20px 60px}
+pre,.scroll{overflow-x:auto}
+button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blueink);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+a{color:var(--blueink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.scroll .name{position:sticky;inset-inline-start:0;width:36vw;background:var(--bg)}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+nav{display:flex;flex-wrap:wrap;gap:8px;padding-top:20px}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:500}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.status{font-size:14px;color:var(--mute);margin:10px 0 0;min-height:1.4em}
+.status.warn{color:var(--warn)}
+.banner{display:none;margin-top:14px;background:var(--soft);border-radius:12px;padding:14px 16px;font-size:15px;align-items:center;gap:12px;flex-wrap:wrap}
+.banner.show{display:flex}
+#authbar [hidden]{display:none!important}
+.banner button{background:var(--c2);border-color:var(--c2);color:#fff}
+.banner input{font:16px Inter,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:min(260px,100%)}
+.banner label{font-weight:600}
+</style>
+<nav aria-label="Views">
+  <a href="#options" id="nav-options">All options</a>
+  <a href="#summary" id="nav-summary">Vote summary</a>
+</nav>
+<p class="status" id="status">Loading votes…</p>
+<div class="banner show" id="authbar">
+  <button type="button" id="signin" hidden>Sign in with Google to vote</button>
+  <form id="nameform" hidden style="display:contents"><label for="voter">Your name</label><input id="voter" maxlength="30" placeholder="e.g. Wei2"><button type="submit" id="name-save">Save name</button></form>
+  <span id="who-am-i"></span>
+  <button type="button" id="signout" hidden style="background:var(--bg);color:var(--ink);border-color:var(--line)">Sign out</button>
+</div>
+
+<div id="view-options">
+<style>
+header{padding:20px 0 18px;border-bottom:1px solid var(--line)}
+header h1{font-size:clamp(32px,5vw,48px);max-width:22ch}
+header p{color:var(--mute);max-width:70ch;margin:12px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:14px;height:14px;border-radius:3px;display:inline-block}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
+.filters button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+</style>
+<header>
+  <h1>Semester 2 timetable options — vote for yours</h1>
+  <p>All 4 core courses (BMF5331–5334, 3 hours each per week, Weeks 1–13, from Mon 11 Jan 2027). Of the 81 possible section combinations, these <span id="n"></span> have at least a short break between any two classes on the same day. Sign in with Google at the top, pick your name, then tap <b>Vote</b> on every option you'd be happy with; everyone's votes show on each card and in the summary. ★ marks suggested picks; <b>Ohdo's choice is option 2-1</b>.</p>
+  <div class="legend">
+    <span><i style="background:var(--c1)"></i>BMF5331 Applied Corporate Finance</span>
+    <span><i style="background:var(--c2)"></i>BMF5332 Foundation of Investments</span>
+    <span><i style="background:var(--c3)"></i>BMF5333 Options &amp; Fixed Income</span>
+    <span><i style="background:var(--c4)"></i>BMF5334 Intl Finance &amp; Economics</span>
+  </div>
+  <div class="filters" role="group" aria-label="Filter options">
+    <button id="f-all" data-f="all" aria-pressed="true">All options</button>
+    <button id="f-2" data-f="2" aria-pressed="false">2 days</button>
+    <button id="f-3" data-f="3" aria-pressed="false">3 days</button>
+    <button id="f-4" data-f="4" aria-pressed="false">4 days</button>
+    <button id="f-mine" data-f="mine" aria-pressed="false">My votes</button>
+    <button id="f-voted" data-f="voted" aria-pressed="false">Anyone voted</button>
+  </div>
+</header>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:22px;margin-top:22px}
+.card{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg);display:flex;flex-direction:column}
+.card.pick{border:2px solid var(--blue)}
+.card.ohdo{border:2px solid var(--c3)}
+.card.voted{box-shadow:0 0 0 3px var(--c2)}
+.card h3{font-size:22px}
+.card .sub{color:var(--mute);font-size:14px;margin:4px 0 12px}
+.tag{display:inline-block;font:600 12px Inter,sans-serif;padding:3px 9px;border-radius:10px;background:var(--blue);color:#fff;margin-left:6px;vertical-align:3px}
+.tag.oh{background:var(--c3)}
+.week{display:grid;grid-template-columns:34px repeat(5,minmax(0,1fr));gap:4px}
+.week .dh{font:600 13px Inter,sans-serif;text-align:center;color:var(--mute)}
+.week .dh.on{color:var(--ink)}
+.axis,.col{position:relative;height:240px}
+.col{background:var(--soft);border-radius:6px}
+.axis span{position:absolute;right:4px;font-size:11px;color:var(--mute);transform:translateY(-50%)}
+.blk{position:absolute;left:2px;right:2px;border-radius:5px;color:#fff;font:600 11.5px/1.2 Inter,sans-serif;padding:4px 4px;overflow:hidden;white-space:nowrap}
+.blk small{white-space:normal}
+.blk small{display:block;font-weight:400;opacity:.9}
+.facts{list-style:none;padding:0;margin:14px 0 0;font-size:14px;display:grid;gap:5px}
+.facts li{padding-left:22px;position:relative}
+.facts li::before{position:absolute;left:0;font-weight:700}
+.facts .g::before{content:"✓";color:var(--ok)}
+.facts .b::before{content:"✗";color:var(--warn)}
+.facts .n::before{content:"•";color:var(--mute)}
+.secs{font-size:13px;color:var(--mute);margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.vote{margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.vote button[aria-pressed=true]{background:var(--c2);border-color:var(--c2);color:#fff}
+.who{font-size:14px;color:var(--mute)}
+.who b{color:var(--ink)}
+</style>
+<section><div class="grid" id="cards"></div></section>
+
+<style>
+.cmp{margin-top:48px}
+.cmp h2{font-size:clamp(26px,3.5vw,34px)}
+.cmp p{color:var(--mute);margin:8px 0 16px;max-width:70ch}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:10px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;white-space:nowrap}
+th{font-weight:600;color:var(--mute);font-size:13px}
+td.name{font-weight:600}
+.y{color:var(--ok);font-weight:600}.x{color:var(--warn);font-weight:600}
+</style>
+<section class="cmp">
+  <h2>How they compare</h2>
+  <p>Holidays with no class: CNY Mon 8 Feb, Hari Raya Puasa Wed 10 Mar, NUS Well-Being Day Thu 11 Mar, Good Friday 26 Mar. On CNY eve, Fri 5 Feb, classes end at 2pm. Instructors decide on make-up classes.</p>
+  <div class="scroll"><table id="tbl"></table></div>
+</section>
+</div>
+
+<div id="view-summary" hidden>
+<style>
+.sum-head{padding:20px 0 18px;border-bottom:1px solid var(--line)}
+.sum-head h1{font-size:clamp(32px,5vw,48px);max-width:24ch}
+.sum-head p{color:var(--mute);margin:12px 0 0;max-width:70ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px;margin-top:22px}
+.figs div{border-top:3px solid var(--blue);padding-top:10px}
+.figs b{display:block;font:600 34px/1.1 Spectral,Georgia,serif}
+.figs span{color:var(--mute);font-size:14px}
+.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;margin-top:30px;align-items:start}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
+.top h2,.ranks h2,.people h2{font-size:clamp(24px,3vw,30px);margin-bottom:12px}
+.rank{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rank .row{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.bar{height:12px;background:var(--soft);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c2);border-radius:6px}
+.rank .names{font-size:13px;color:var(--mute)}
+.people{margin-top:34px}
+.plist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.plist div{background:var(--soft);border-radius:12px;padding:14px 16px}
+.plist h3{font-size:19px;margin-bottom:6px}
+.plist p{margin:0;font-size:14px;color:var(--mute)}
+.empty{color:var(--mute);padding:20px 0}
+</style>
+<section class="sum-head">
+  <h1 id="sum-title">Vote summary</h1>
+  <p id="sum-lead">Votes appear here as people tap Vote on the options page.</p>
+  <div class="figs" id="figs"></div>
+</section>
+<section class="top">
+  <div><h2>Leading option</h2><div id="lead-card"></div></div>
+  <div class="ranks"><h2>All options with votes</h2><div id="ranks"></div></div>
+</section>
+<section class="people">
+  <h2>Each person's picks</h2>
+  <div class="plist" id="plist"></div>
+</section>
+</div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+{
+const C={'5331':'BMF5331','5332':'BMF5332','5333':'BMF5333','5334':'BMF5334'};
+const col={'5331':'var(--c1)','5332':'var(--c2)','5333':'var(--c3)','5334':'var(--c4)'};
+const S={
+ '5331':{S01:['Mon',8.5,11.5],S02:['Mon',15,18],S03:['Tue',8.5,11.5]},
+ '5332':{S01:['Mon',12,15],S02:['Tue',12,15],S03:['Tue',15,18]},
+ '5333':{S01:['Wed',15,18],S02:['Thu',15,18],S03:['Fri',15,18]},
+ '5334':{S01:['Wed',8.5,11.5],S02:['Wed',18.5,21.5],S03:['Thu',8.5,11.5]}
+};
+const K=['5331','5332','5333','5334'],SEC=['S01','S02','S03'];
+const ohdo={'5331':'S03','5332':'S03','5333':'S02','5334':'S03'};
+const picks={'S03 S03 S02 S03':'Suggested 2-day','S03 S03 S01 S03':'Suggested 3-day','S01 S03 S01 S03':'Suggested 4-day'};
+const notes={'S03 S03 S03 S03':'all S03, same as Sem 1'};
+const D=['Mon','Tue','Wed','Thu','Fri'];
+const hol={Mon:'CNY Mon 8 Feb',Wed:'Hari Raya Puasa 10 Mar',Thu:'Well-Being Day 11 Mar',Fri:'Good Friday 26 Mar + CNY eve 5 Feb'};
+const fmt=h=>String(Math.floor(h)).padStart(2,'0')+':'+(h%1?'30':'00');
+const T0=8,T1=22,pct=h=>(h-T0)/(T1-T0)*100;
+const brk=g=>g===null?'—':g<1?'30 min':g+' h';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function analyse(sec){
+  const cl=K.map(k=>{const [d,s,e]=S[k][sec[k]];return {k,sec:sec[k],d,s,e}});
+  const by={};cl.forEach(c=>(by[c.d]=by[c.d]||[]).push(c));
+  const days=D.filter(d=>by[d]);
+  const dbl=days.filter(d=>by[d].length>1);
+  const free=D.filter(d=>!by[d]);
+  let gap=null;
+  dbl.forEach(d=>{const x=by[d].slice().sort((p,q)=>p.s-q.s);for(let i=1;i<x.length;i++){const g=x[i].s-x[i-1].e;gap=gap===null?g:Math.min(gap,g)}});
+  const holHit=days.filter(d=>hol[d]).map(d=>hol[d]+' ('+by[d].length+' class'+(by[d].length>1?'es':'')+')');
+  const lost=days.filter(d=>hol[d]).reduce((n,d)=>n+by[d].length*(d==='Fri'?2:1),0);
+  const s03=cl.filter(c=>c.sec==='S03').length;
+  const oh=cl.filter(c=>ohdo[c.k]===c.sec).length;
+  const late=cl.some(c=>c.e>21);
+  const bad=gap!==null&&gap<=0;
+  return {cl,by,days,dbl,free,gap,holHit,lost,s03,oh,late,bad};
+}
+let A=[];
+for(const a of SEC)for(const b of SEC)for(const c of SEC)for(const d of SEC){
+  const sec={'5331':a,'5332':b,'5333':c,'5334':d},key=[a,b,c,d].join(' '),an=analyse(sec);
+  if(!an.bad)A.push({key,sec,a:an});
+}
+const gv=g=>g===null?9:g;
+A.sort((x,y)=>x.a.days.length-y.a.days.length||y.a.oh-x.a.oh||y.a.s03-x.a.s03||gv(y.a.gap)-gv(x.a.gap)||x.a.late-y.a.late||x.a.lost-y.a.lost);
+const cnt={},BY={};
+A.forEach(x=>{const n=x.a.days.length;cnt[n]=(cnt[n]||0)+1;x.id=n+'-'+cnt[n];x.name=x.a.days.join(n>2?' / ':' + ');x.pick=picks[x.key];x.ohdo=x.key==='S03 S03 S02 S03';x.note=notes[x.key]||'';BY[x.key]=x});
+document.getElementById('n').textContent=A.length;
+
+/* ---------- shared vote state ---------- */
+/* ===== PASTE YOUR SUPABASE DETAILS HERE (Step 2 of the guide) ===== */
+const SUPABASE_URL='https://yuutztqngbwxthlxklui.supabase.co';        // e.g. https://abcdefghijk.supabase.co
+const SUPABASE_KEY='sb_publishable_42sUENryfCMaW82oQcBzSg_cLSsuCfu';    // starts with sb_publishable_ (or the old "anon" key)
+/* ================================================================== */
+const sb=window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true}}):null;
+let uid=null,email='',myRow=null;
+async function fetchVotes(){
+  const {data,error}=await sb.from('ballots').select('user_id,name,picks');
+  if(error)throw error;
+  const out={};myRow=null;
+  data.forEach(r=>{out[r.name]=r.picks;if(uid&&r.user_id===uid)myRow=r});
+  return out;
+}
+let me=null,canVote=false,writing=false,loaded=false,serverMode=true;
+let votes={};            // uid -> [keys]
+const names={};          // uid -> display name
+const myVotes=()=>votes[me]||[];
+const votersOf=key=>Object.keys(votes).filter(u=>votes[u].includes(key));
+const nameOf=u=>u===me?u+' (you)':u;
+const status=document.getElementById('status');
+function say(t,warn){status.textContent=t;status.className='status'+(warn?' warn':'')}
+
+function weekHTML(x,h){
+  const a=x.a;
+  const cols=D.map(d=>`<div class="col" style="height:${h}px">${(a.by[d]||[]).map(c=>`<div class="blk" style="top:${pct(c.s)}%;height:${pct(c.e)-pct(c.s)}%;background:${col[c.k]}">${C[c.k]}<small>${c.sec} · ${fmt(c.s)}–${fmt(c.e)}</small></div>`).join('')}</div>`).join('');
+  const axis=[9,12,15,18,21].map(t=>`<span style="top:${pct(t)}%">${t}:00</span>`).join('');
+  return `<div class="week"><div></div>${D.map(d=>`<div class="dh${a.by[d]?' on':''}">${d}</div>`).join('')}<div class="axis" style="height:${h}px">${axis}</div>${cols}</div>`;
+}
+function facts(a){
+  const f=[];
+  f.push(`<li class="n">${a.days.length} days on campus · free: ${a.free.join(', ')}</li>`);
+  f.push(a.dbl.length?`<li class="${a.dbl.length>1?'b':'n'}">Two courses on ${a.dbl.join(' and ')}, shortest break ${brk(a.gap)}</li>`:`<li class="g">Never two courses in one day</li>`);
+  if(a.late)f.push(`<li class="b">Late class until 21:30 on Wednesday</li>`);
+  f.push(`<li class="n">Holidays: ${a.holHit.join('; ')||'none'}</li>`);
+  f.push(`<li class="${a.oh>=3?'g':'n'}">With Ohdo in ${a.oh}/4 · Sem 1 S03 sections ${a.s03}/4</li>`);
+  return `<ul class="facts">${f.join('')}</ul>`;
+}
+function card(x){
+  const secs=K.map(k=>`${C[k]} ${x.sec[k]}`).join(' · ');
+  return `<article class="card${x.pick?' pick':''}${x.ohdo&&!x.pick?' ohdo':''}" id="opt-${x.id}" data-key="${x.key}">
+   <h3>${x.id}. ${x.name}${x.pick?`<span class="tag">★ ${x.pick}</span>`:''}${x.ohdo?`<span class="tag oh">Ohdo's choice</span>`:''}</h3>
+   <div class="sub">${x.note?x.note+' · ':''}${x.a.days.length}-day week</div>
+   ${weekHTML(x,240)}${facts(x.a)}
+   <div class="secs">${secs}</div>
+   <div class="vote"><button type="button" class="vb" data-key="${x.key}" aria-pressed="false">Vote</button><span class="who"></span></div></article>`;
+}
+function table(list){
+  const h=['Option','Votes','Days','Two-course days','Shortest break','Late class','Free days','Classes lost to holidays','With Ohdo','Sem 1 S03'];
+  const rows=list.map(x=>{const a=x.a;return `<tr data-key="${x.key}"><td class="name">${x.pick?'★ ':''}${x.id}. ${x.name}${x.ohdo?' (Ohdo\'s choice)':''}</td><td class="vc">0</td><td>${a.days.length}</td><td>${a.dbl.length?a.dbl.join(', '):'<span class="y">None</span>'}</td><td>${brk(a.gap)}</td><td>${a.late?'<span class="x">Wed 21:30</span>':'No'}</td><td>${a.free.join(', ')}</td><td>${a.lost}</td><td>${a.oh}/4</td><td>${a.s03}/4</td></tr>`}).join('');
+  return `<thead><tr>${h.map(t=>`<th>${t}</th>`).join('')}</tr></thead><tbody>${rows}</tbody>`;
+}
+
+const cards=document.getElementById('cards'),tbl=document.getElementById('tbl');
+let filter='all';
+function listFor(f){
+  if(f==='mine')return A.filter(x=>myVotes().includes(x.key));
+  if(f==='voted')return A.filter(x=>votersOf(x.key).length).sort((p,q)=>votersOf(q.key).length-votersOf(p.key).length);
+  return A.filter(x=>f==='all'||String(x.a.days.length)===f);
+}
+function render(){
+  const list=listFor(filter);
+  cards.innerHTML=list.length?list.map(card).join(''):'<p class="empty">No options here yet.</p>';
+  tbl.innerHTML=table(list);
+  paintVotes();
+}
+function paintVotes(){
+  const mine=myVotes();
+  cards.querySelectorAll('.card').forEach(el=>{
+    const key=el.dataset.key,v=votersOf(key),b=el.querySelector('.vb'),who=el.querySelector('.who');
+    const on=mine.includes(key);
+    el.classList.toggle('voted',on);
+    b.setAttribute('aria-pressed',on);
+    b.textContent=on?'Voted ✓':'Vote';
+    b.disabled=!canVote||writing;
+    who.textContent='';
+    if(v.length){const s=document.createElement('b');s.textContent=v.length+' vote'+(v.length>1?'s':'');who.append(s,': '+v.map(nameOf).join(', '))}
+    else who.textContent='No votes yet';
+  });
+  tbl.querySelectorAll('tr[data-key]').forEach(r=>{r.querySelector('.vc').textContent=votersOf(r.dataset.key).length});
+  document.querySelectorAll('.filters button').forEach(b=>{
+    const f=b.dataset.f,base={all:'All options',2:'2 days',3:'3 days',4:'4 days',mine:'My votes',voted:'Anyone voted'}[f];
+    b.textContent=base+' ('+listFor(f).length+')';
+  });
+  renderSummary();
+  showImport();
+}
+
+/* ---------- summary view ---------- */
+function renderSummary(){
+  const voters=Object.keys(votes).filter(u=>votes[u].length);
+  const ranked=A.map(x=>({x,v:votersOf(x.key)})).filter(r=>r.v.length).sort((p,q)=>q.v.length-p.v.length||A.indexOf(p.x)-A.indexOf(q.x));
+  const all=ranked.filter(r=>voters.length>1&&r.v.length===voters.length);
+  const title=document.getElementById('sum-title'),lead=document.getElementById('sum-lead');
+  if(!ranked.length){
+    title.textContent='No votes yet';
+    lead.textContent='Votes appear here as people tap Vote on the options page.';
+    document.getElementById('figs').innerHTML='';document.getElementById('lead-card').innerHTML='<p class="empty">Nothing to show yet.</p>';
+    document.getElementById('ranks').innerHTML='';document.getElementById('plist').innerHTML='';return;
+  }
+  const top=ranked[0];
+  title.textContent=all.length?(all.length===1?'Everyone agrees on option '+all[0].x.id:all.length+' options everyone voted for'):'Option '+top.x.id+' leads with '+top.v.length+' vote'+(top.v.length>1?'s':'');
+  lead.textContent=all.length?'Every voter picked '+all.map(r=>r.x.id+' ('+r.x.name+')').join(', ')+'. Rank these first in CourseReg Round 1 (29 Dec 9am – 30 Dec 12pm).':'No option has every voter yet. Options with the most overlap are listed first.';
+  document.getElementById('figs').innerHTML=[[voters.length,'people voted'],[ranked.length,'options with votes'],[all.length,'picked by everyone'],[top.v.length+'/'+voters.length,'votes for the leader']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+  const lc=document.getElementById('lead-card');
+  lc.innerHTML=`<article class="card"><h3>${top.x.id}. ${top.x.name}${top.x.ohdo?'<span class="tag oh">Ohdo\'s choice</span>':''}</h3><div class="sub">${top.x.a.days.length}-day week</div>${weekHTML(top.x,220)}${facts(top.x.a)}<div class="secs">${K.map(k=>`${C[k]} ${top.x.sec[k]}`).join(' · ')}</div><p class="who" style="margin:12px 0 0"></p></article>`;
+  lc.querySelector('.who').textContent='Voted by '+top.v.map(nameOf).join(', ');
+  const rk=document.getElementById('ranks');rk.innerHTML='';
+  ranked.forEach(r=>{
+    const d=document.createElement('div');d.className='rank';
+    d.innerHTML=`<div class="row"><span>${r.x.id}. ${r.x.name}</span><span>${r.v.length}/${voters.length}</span></div><div class="bar"><i style="width:${r.v.length/voters.length*100}%"></i></div><div class="names"></div>`;
+    d.querySelector('.names').textContent=r.v.map(nameOf).join(', ')+' · '+K.map(k=>r.x.sec[k]).join(' / ');
+    rk.append(d);
+  });
+  const pl=document.getElementById('plist');pl.innerHTML='';
+  voters.sort((p,q)=>(p===me?-1:q===me?1:0)).forEach(u=>{
+    const d=document.createElement('div');d.innerHTML='<h3></h3><p></p>';
+    d.querySelector('h3').textContent=nameOf(u)+' · '+votes[u].length+' pick'+(votes[u].length>1?'s':'');
+    d.querySelector('p').textContent=votes[u].map(k=>BY[k]).filter(Boolean).sort((p,q)=>A.indexOf(p)-A.indexOf(q)).map(x=>x.id+' '+x.name).join(' · ');
+    pl.append(d);
+  });
+}
+
+/* ---------- routing ---------- */
+function route(){
+  const s=location.hash==='#summary';
+  document.getElementById('view-options').hidden=s;
+  document.getElementById('view-summary').hidden=!s;
+  document.getElementById('nav-options').setAttribute('aria-current',s?'false':'page');
+  document.getElementById('nav-summary').setAttribute('aria-current',s?'page':'false');
+}
+addEventListener('hashchange',route);route();
+
+/* ---------- events ---------- */
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  filter=b.dataset.f;
+  document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  try{localStorage.setItem('sem2f2',filter)}catch(e){}
+  render();
+}));
+try{const f=localStorage.getItem('sem2f2');if(f&&document.querySelector(`.filters [data-f="${f}"]`))filter=f}catch(e){}
+document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===filter));
+
+async function save(list){
+  if(!me||!uid||writing)return;
+  writing=true;paintVotes();
+  try{
+    const {error}=await sb.from('ballots').update({picks:list,updated:new Date().toISOString()}).eq('user_id',uid);
+    if(error)throw error;
+    votes=sanitize(await fetchVotes());
+    say('Saved. Everyone who opens this page sees your votes.');
+  }catch(e){say('That vote did not save. Check the connection and tap again.',true)}
+  writing=false;paintVotes();
+}
+cards.addEventListener('click',e=>{
+  const b=e.target.closest('.vb');if(!b||b.disabled)return;
+  const key=b.dataset.key,cur=myVotes().slice(),i=cur.indexOf(key);
+  if(i>=0)cur.splice(i,1);else cur.push(key);
+  votes[me]=cur;paintVotes();save(cur);
+});
+
+/* ---------- Google sign-in, one name per account ---------- */
+function showImport(){}
+const $=id=>document.getElementById(id);
+const voterIn=$('voter'),whoAmI=$('who-am-i'),nameForm=$('nameform');
+function paintAuth(){
+  $('signin').hidden=!!uid;
+  $('signout').hidden=!uid;
+  nameForm.hidden=!uid||!!myRow&&!nameForm.dataset.editing;
+  if(!uid){me=null;canVote=false;whoAmI.textContent='Anyone can see the votes. Sign in with Google to add yours.'}
+  else if(!myRow){me=null;canVote=false;whoAmI.textContent='Signed in as '+email+'. Pick the name others will see (one name per account).';$('name-save').textContent='Save name'}
+  else{me=myRow.name;canVote=true;whoAmI.textContent='Signed in as '+email+' · voting as '+me+' ';
+    if(!nameForm.dataset.editing){const c=document.createElement('button');c.type='button';c.textContent='Change name';c.style.cssText='min-height:36px;padding:0 12px;font-size:14px;background:var(--bg);color:var(--ink);border-color:var(--line)';c.addEventListener('click',()=>{nameForm.dataset.editing='1';voterIn.value=me;$('name-save').textContent='Save new name';paintAuth()});whoAmI.append(c)}}
+  paintVotes();
+}
+$('signin').addEventListener('click',async()=>{
+  if(!sb){say('The login service did not load. Reload the page and try again.',true);return}
+  const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
+  if(error)say('Google sign-in could not start: '+error.message,true);
+});
+$('signout').addEventListener('click',async()=>{await sb.auth.signOut();uid=null;email='';myRow=null;delete nameForm.dataset.editing;votes=sanitize(await fetchVotes());paintAuth()});
+nameForm.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const n=voterIn.value.trim().slice(0,30);
+  if(!n){say('Type a name first.',true);return}
+  if(Object.keys(votes).some(k=>k.toLowerCase()===n.toLowerCase()&&(!myRow||k!==myRow.name))){say('That name is already used by someone else. Pick another.',true);return}
+  const q=myRow?sb.from('ballots').update({name:n,updated:new Date().toISOString()}).eq('user_id',uid):sb.from('ballots').insert({user_id:uid,name:n,picks:[]});
+  const {error}=await q;
+  if(error){say(error.code==='23505'?(String(error.message).includes('pkey')?'This Google account already has a name.':'That name is already used by someone else. Pick another.'):'Could not save the name: '+error.message,true);return}
+  delete nameForm.dataset.editing;
+  votes=sanitize(await fetchVotes());paintAuth();say('Done. You can vote now.');
+});
+async function useSession(s){
+  uid=s?.user?.id||null;email=s?.user?.email||'';
+  if(uid&&!voterIn.value){const md=s.user.user_metadata||{};voterIn.value=(md.given_name||md.full_name||md.name||'').slice(0,30)}
+  try{votes=sanitize(await fetchVotes())}catch(e){}
+  paintAuth();
+}
+
+render();
+
+function sanitize(o){
+  const out={};
+  if(o&&typeof o==='object')for(const [n,p] of Object.entries(o)){if(typeof n==='string'&&n.trim()&&Array.isArray(p))out[n.trim().slice(0,30)]=p.filter(k=>typeof k==='string'&&BY[k])}
+  return out;
+}
+async function poll(){
+  if(writing||!sb)return;
+  try{
+    votes=sanitize(await fetchVotes());
+    if(!loaded){loaded=true;say('Live: votes refresh every few seconds.')}
+    paintVotes();
+  }catch(e){if(!loaded)say('Could not reach the vote database. Reload to try again.',true)}
+}
+if(!sb){say('The login service did not load. Check your connection and reload.',true)}
+else{
+  sb.auth.getSession().then(({data})=>useSession(data.session)).then(()=>poll()).then(()=>setInterval(poll,5000));
+  sb.auth.onAuthStateChange((ev,s)=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT'||ev==='USER_UPDATED')useSession(s)});
+}
+}
+</script>
+</body>
+</html>
